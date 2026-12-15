@@ -94,12 +94,23 @@ require_once APP_PATH_DOCROOT . 'ProjectGeneral/header.php';
 <script type="text/javascript">
  $('head').append('<style type="text/css">.mod-roleswitch-vhide{border:0;height:1px;margin:-1px;' +
                   'overflow:hidden;padding:0;position:absolute;white-space:nowrap;width:1px} ' +
-                  'body:has(.assignonly:checked) .roleswitchertbl tbody ' +
-                  'tr:not(:has(input:checked)) {display:none}</style>')
+                  'body:has(.assignonly:checked) .roleswitchermaintbl tbody ' +
+                  'tr:not(:has(input:checked)) {display:none}' +
+                  '.roleswitchertbl{border-collapse:separate;' +
+                  'border-spacing:0px}.roleswitchertbl th, .roleswitchertbl td{border:solid ' +
+                  '#ccc;border-width:0px 1px 1px 0px;padding:4px 6px;text-align:center}' +
+                  '.roleswitchertbl thead{position:sticky;top:0px;z-index:100}' +
+                  '.roleswitchertbl thead th{background:#ececec;border-top-width:1px}' +
+                  '.roleswitchertbl tbody tr:nth-child(2n) td{background:#f3f3f3}' +
+                  '.roleswitchertbl tbody tr:nth-child(2n+1) td{background:#fff}' +
+                  'body:has(.assignonly:checked) .roleswitchermaintbl ' +
+                    'tbody tr td {background:#fff} ' +
+                  '.roleswitchertbl tr>:first-child{border-left-width:1px;position:sticky;' +
+                  'left:0px;z-index:99}</style>')
 </script>
 <div class="projhdr"><i class="fas fa-user-gear"></i> User Role Assignments</div>
 <label><input class="assignonly" type="checkbox"> Show only users with assignments</label>
-<table class="roleswitchertbl">
+<table class="roleswitchertbl roleswitchermaintbl">
  <thead>
   <tr><th style="background:#fff;border:none" colspan="<?php
 echo 3 + count( $listRoles ); ?>">&nbsp;</th></tr>
@@ -195,15 +206,6 @@ foreach ( $listDAGs as $dagID => $dagName )
  </table>
 </div>
 <script type="text/javascript">
-$('head').append('<style type="text/css">.roleswitchertbl{border-collapse:separate;' +
-                 'border-spacing:0px}.roleswitchertbl th, .roleswitchertbl td{border:solid ' +
-                 '#ccc;border-width:0px 1px 1px 0px;padding:4px 6px;text-align:center}' +
-                 '.roleswitchertbl thead{position:sticky;top:0px;z-index:100}' +
-                 '.roleswitchertbl thead th{background:#ececec;border-top-width:1px}' +
-                 '.roleswitchertbl tbody tr:nth-child(2n) td{background:#f3f3f3}' +
-                 '.roleswitchertbl tbody tr:nth-child(2n+1) td{background:#fff}' +
-                 '.roleswitchertbl tr>:first-child{border-left-width:1px;position:sticky;' +
-                 'left:0px;z-index:99}</style>')
 $(function()
 {
   var vListRoleIDs = JSON.parse('<?php echo json_encode( $module->escape( array_keys( $listRoles ) ) ); ?>')
