@@ -212,7 +212,8 @@ $(function()
   var vListRoles = JSON.parse('<?php echo json_encode( $module->escape( $listRoles ) ); ?>')
   var vListDAGIDs = JSON.parse('<?php echo json_encode( $module->escape( array_keys( $listDAGs ) ) ); ?>')
   var vListDAGs = JSON.parse('<?php echo json_encode( $module->escape( $listDAGs ) ); ?>')
-  var vUserRoles = $('<div></div>').html('<?php echo $module->escape( $userRolesData ); ?>').text()
+  var vUserRoles = $('<div></div>').html('<?php
+	echo $module->escape( json_encode( $listUserRoles ) ); ?>').text()
   vUserRoles = JSON.parse( vUserRoles )
   $('.roleswitcheropt').click(function()
   {
