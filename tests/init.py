@@ -4,6 +4,7 @@ import pytest
 import time
 import json
 from selenium import webdriver
+from selenium.webdriver.common.action_chains import ActionChains
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support import expected_conditions
@@ -38,7 +39,7 @@ class Test_init:
     self.driver.find_element(By.XPATH, "//table[@id='table-user_rights_roles_table']//a[contains(.,'admin')]").click()
     self.driver.find_element(By.ID, "assignUserBtn2").click()
     time.sleep(2)
-    self.driver.find_element(By.ID, "user_role").find_element(By.XPATH, "//option[. = 'Role1']").click()
+    self.driver.find_element(By.ID, "user_role").find_element(By.XPATH, "(descendant::option)[. = 'Role1']").click()
     self.driver.find_element(By.ID, "assignDagRoleBtn").click()
     WebDriverWait(self.driver, 30).until(expected_conditions.presence_of_element_located((By.XPATH, "//table[@id='table-user_rights_roles_table']//tr[contains(.,'Role1')][contains(.,'admin')]")))
     self.driver.find_element(By.ID, "new_rolename").send_keys("Role2")
@@ -53,7 +54,7 @@ class Test_init:
     self.driver.find_element(By.ID, "assignUserBtn").click()
     time.sleep(2)
     None if not (element := self.driver.find_element(By.ID, "notify_email_role")).is_selected() else element.click()
-    self.driver.find_element(By.ID, "user_role").find_element(By.XPATH, "//option[. = 'Role1']").click()
+    self.driver.find_element(By.ID, "user_role").find_element(By.XPATH, "(descendant::option)[. = 'Role1']").click()
     self.driver.find_element(By.ID, "assignDagRoleBtn").click()
     WebDriverWait(self.driver, 30).until(expected_conditions.presence_of_element_located((By.XPATH, "//table[@id='table-user_rights_roles_table']//tr[contains(.,'Role1')][contains(.,'user1')]")))
     self.driver.find_element(By.CSS_SELECTOR, "a[href*=\"route=DataAccessGroupsController:index\"]").click()
