@@ -4,6 +4,7 @@ import pytest
 import time
 import json
 from selenium import webdriver
+from selenium.webdriver.common.action_chains import ActionChains
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support import expected_conditions
@@ -37,7 +38,7 @@ class Test_04_Custom_DAGs_enacted:
     None if (element := self.driver.find_element(By.XPATH, "//label[contains(.,'Role2 - DAG1')]//input")).is_selected() else element.click()
     None if (element := self.driver.find_element(By.XPATH, "//label[contains(.,'Role2 - DAG2')]//input")).is_selected() else element.click()
     self.driver.find_element(By.CSS_SELECTOR, "div[aria-describedby=\"dags-dialog\"] div.ui-dialog-buttonset button").click()
-    WebDriverWait(self.driver, 30).until(expected_conditions.presence_of_element_located((By.XPATH, "//table[@class='roleswitchertbl']//tr[contains(.,'user1')][contains(.,'Custom')]")))
+    WebDriverWait(self.driver, 30).until(expected_conditions.presence_of_element_located((By.XPATH, "//table[contains(@class,'roleswitchertbl')]//tr[contains(.,'user1')][contains(.,'Custom')]")))
     self.vars["username"] = "user1"
     sub=Sub1();sub.driver=self.driver;sub.vars=self.vars;sub.test_fn_switchuser() # Run fn switchuser
     self.driver.find_element(By.CSS_SELECTOR, "a[href*=\"prefix=role_switcher\"][href*=\"page=switchrole\"]").click()
@@ -56,4 +57,4 @@ class Test_04_Custom_DAGs_enacted:
     None if not (element := self.driver.find_element(By.CSS_SELECTOR, "input[title=\"user1 - Role1\"]")).is_selected() else element.click()
     None if not (element := self.driver.find_element(By.CSS_SELECTOR, "input[title=\"user1 - Role2\"]")).is_selected() else element.click()
     time.sleep(2)
-    WebDriverWait(self.driver, 30).until(expected_conditions.presence_of_element_located((By.XPATH, "//table[@class='roleswitchertbl']//tr[contains(.,'user1')][contains(.,'Standard')]")))
+    WebDriverWait(self.driver, 30).until(expected_conditions.presence_of_element_located((By.XPATH, "//table[contains(@class,'roleswitchertbl')]//tr[contains(.,'user1')][contains(.,'Standard')]")))

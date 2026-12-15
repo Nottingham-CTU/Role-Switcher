@@ -939,13 +939,13 @@
         },
         {
           "command": "waitForElementPresent",
-          "target": "xpath=//table[@class='roleswitchertbl']//tr[contains(.,'admin')][contains(.,'Custom')]",
+          "target": "xpath=//table[contains(@class,'roleswitchertbl')]//tr[contains(.,'admin')][contains(.,'Custom')]",
           "value": "30000",
           "id": "8e7dd671-c15a-418c-8ffa-246e517146a0"
         },
         {
           "command": "assertElementPresent",
-          "target": "xpath=//table[@class='roleswitchertbl']//tr[contains(.,'admin')]//td[contains(.,'Custom')]",
+          "target": "xpath=//table[contains(@class,'roleswitchertbl')]//tr[contains(.,'admin')][contains(.,'Custom')]",
           "value": "",
           "id": "a9c625fc-49e1-4b1f-abd4-f09fd072983a"
         },
@@ -957,7 +957,7 @@
         },
         {
           "command": "type",
-          "target": "xpath=//table[@class='roleswitchertbl']//tr[contains(.,'admin')]//td[contains(.,'Custom')]",
+          "target": "xpath=//table[contains(@class,'roleswitchertbl')]//tr[contains(.,'admin')][contains(.,'Custom')]",
           "value": "SAVESCREENSHOT",
           "id": "11189e89-9e3c-4cd7-81ce-831c5a572184"
         },
@@ -981,7 +981,7 @@
         },
         {
           "command": "type",
-          "target": "xpath=//table[@class='roleswitchertbl']//tr[contains(.,'admin')]//td[contains(.,'Custom')]",
+          "target": "xpath=//table[contains(@class,'roleswitchertbl')]//tr[contains(.,'admin')][contains(.,'Custom')]",
           "value": "SAVESCREENSHOT",
           "id": "7ad59dee-eed2-4168-a540-37cb59081e37"
         },
@@ -1035,13 +1035,13 @@
         },
         {
           "command": "waitForElementPresent",
-          "target": "xpath=//table[@class='roleswitchertbl']//tr[contains(.,'admin')][contains(.,'Standard')]",
+          "target": "xpath=//table[contains(@class,'roleswitchertbl')]//tr[contains(.,'admin')][contains(.,'Standard')]",
           "value": "30000",
           "id": "5972a5d5-d236-49b3-a979-9961e7445799"
         },
         {
           "command": "assertElementPresent",
-          "target": "xpath=//table[@class='roleswitchertbl']//tr[contains(.,'admin')]//td[contains(.,'Standard')]",
+          "target": "xpath=//table[contains(@class,'roleswitchertbl')]//tr[contains(.,'admin')]//td[contains(.,'Standard')]",
           "value": "",
           "id": "0a782b7c-5e06-440d-8df0-cb3802d4ba8e"
         },
@@ -1053,7 +1053,7 @@
         },
         {
           "command": "type",
-          "target": "xpath=//table[@class='roleswitchertbl']//tr[contains(.,'admin')]//td[contains(.,'Standard')]",
+          "target": "xpath=//table[contains(@class,'roleswitchertbl')]//tr[contains(.,'admin')]//td[contains(.,'Standard')]",
           "value": "SAVESCREENSHOT",
           "id": "76570702-340f-4179-8fb4-3c92e18a152b"
         },
@@ -1077,7 +1077,7 @@
         },
         {
           "command": "type",
-          "target": "xpath=//table[@class='roleswitchertbl']//tr[contains(.,'admin')]//td[contains(.,'Standard')]",
+          "target": "xpath=//table[contains(@class,'roleswitchertbl')]//tr[contains(.,'admin')]//td[contains(.,'Standard')]",
           "value": "SAVESCREENSHOT",
           "id": "46317201-ef56-4911-819d-fbc812774b92"
         },
@@ -1221,7 +1221,7 @@
         },
         {
           "command": "waitForElementPresent",
-          "target": "xpath=//table[@class='roleswitchertbl']//tr[contains(.,'user1')][contains(.,'Custom')]",
+          "target": "xpath=//table[contains(@class,'roleswitchertbl')]//tr[contains(.,'user1')][contains(.,'Custom')]",
           "value": "30000",
           "id": "43323294-e0da-46be-b206-07ce2998aab0"
         },
@@ -1335,7 +1335,7 @@
         },
         {
           "command": "waitForElementPresent",
-          "target": "xpath=//table[@class='roleswitchertbl']//tr[contains(.,'user1')][contains(.,'Standard')]",
+          "target": "xpath=//table[contains(@class,'roleswitchertbl')]//tr[contains(.,'user1')][contains(.,'Standard')]",
           "value": "30000",
           "id": "a8ca7036-5358-4818-9be3-3fac12725480"
         }
